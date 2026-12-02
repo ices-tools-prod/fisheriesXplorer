@@ -1,53 +1,3 @@
-# mixfish_about_box <- function() {
-#   div(
-#     # Same wrapper + label as a Shiny input, so the box starts where the dropdown starts
-#     class = "form-group shiny-input-container",
-#     style = "flex: 1 1 auto; min-width: 0; width: auto;",
-
-#     tags$label(
-#       class = "control-label",
-#       style = "visibility: hidden;",
-#       `aria-hidden` = "true",
-#       HTML("&nbsp;")
-#     ),
-
-#     tags$details(
-#       style = "
-#         width: 100%;
-#         padding: 0;
-#         background-color: #eef4f8;
-#         border: 1px solid #d5e2ea;
-#         border-radius: 6px;
-#         overflow: hidden;
-#       ",
-#       # 6 + 20 + 6 + 2px border = 34px, same height as the dropdown
-#       tags$summary(
-#         style = "
-#           margin: 0;
-#           padding: 6px 12px;
-#           line-height: 20px;
-#           font-weight: 600;
-#           cursor: pointer;
-#           background-color: #dceaf2;
-#           list-style-position: inside;
-#         ",
-#         "About this module"
-#       ),
-#       div(
-#         style = "padding: 12px 16px; background-color: #eef4f8;",
-#         p(
-#           style = "margin: 0;",
-#           "Mixed fisheries use fishing gear that catch multiple species at the same time, which can result in unwanted bycatch.",br(),
-#           "Mixed fisheries can become limited by stock(s) with the most restrictive catch limits (i.e. quota), referred to as 'choke species'.",br(),
-#           "Mixed fisheries models are used to estimate how the quota for one stock may influence fishing opportunities for others within case study areas and explore options for minimizing overfishing and maximizing yield.",br(),
-#           "Stock, métier and fleet definitions are available in the glossary. "
-#         )
-#       )
-#     )
-#   )
-# }
-
-
 mixfish_about_box <- function() {
   tab_about_box(
     title = "About this module",
@@ -62,36 +12,17 @@ mixfish_about_box <- function() {
 }
 
 mixfish_scenarios_box <- function(ns) {
-  tags$details(
-    style = "
-      width: 100%;
-      margin-bottom: 8px;
-      padding: 0;
-      background-color: #eef4f8;
-      border: 1px solid #d5e2ea;
-      border-radius: 6px;
-      overflow: hidden;
-    ",
-    tags$summary(
-      style = "
-        margin: 0;
-        padding: 6px 12px;
-        line-height: 20px;
-        font-weight: 600;
-        cursor: pointer;
-        background-color: #dceaf2;
-        list-style-position: inside;
-      ",
-      "Scenario definitions"
-    ),
+  tab_about_box(
+    title = "Scenario definitions",
     div(
       style = "
-        padding: 12px 16px;
-        background-color: #eef4f8;
-        overflow-x: auto;
+        max-height: 30vh;
+        min-width: 0;
+        overflow: auto;
       ",
       tableOutput(ns("mixfish_scenarios_table"))
-    )
+    ),
+    open = FALSE
   )
 }
 
@@ -155,6 +86,7 @@ mod_mixfish_ui <- function(id) {
             card_body(
               fillable = TRUE,
               fill = TRUE,
+              min_height = 0,
               class = "p-1",
               div(
                 style = "
@@ -210,6 +142,7 @@ mod_mixfish_ui <- function(id) {
                 style = "
                   flex: 1 1 0;
                   min-height: 0;
+                  min-width: 0;
                   width: 100%;
                   overflow-y: auto;
                   overflow-x: hidden;
@@ -1769,7 +1702,7 @@ mod_mixfish_server <- function(
     output$alluvial_plot_note <- renderUI({
       tagList(
         tags$p(
-          "Note: Consider filtering to resolve better the view."
+          "Note: use the stock and country filters for a simpler view."
         )
       )
     })
@@ -1810,7 +1743,7 @@ mod_mixfish_server <- function(
             data = df,
             adv = data_reactive_all()$catchRange_filtered,
             refTable = data_reactive_all()$refTable_filtered,
-            title = paste0("Mixed-fisheries projections of potential 2027 catches for the ", selected_subRegion()),
+            title = paste0("Mixed-fisheries projections of potential<br>2027 catches (tonnes) for the ", selected_subRegion()),
             source_note = data_source_note()
           )
 
@@ -1841,7 +1774,7 @@ mod_mixfish_server <- function(
           fig <- plot_effortFltStk_plotly(
             data = df,
             refTable = data_reactive_all()$refTable_filtered,
-            title = paste0("Forecasted fishing effort by fleet in 2027 for the ", selected_subRegion()),
+            title = paste0("Forecasted fishing effort (thousands kW days)<br>by fleet in 2027 for the ", selected_subRegion()),
             ncol = effort_ncol,
             rowHeight = effort_row_height,
             highlight = isTRUE(input$plot2_highlight),
