@@ -139,20 +139,20 @@ mod_navigation_page_ui <- function(id) {
                     div(class = "fx-tooltip", HTML("<strong>Bycatch</strong><br><br>Bycatch of mammals, seabirds, and elasmobranchs"))
                   )
                 )
-                # column(
-                #   4,
-                #   align = "center",
-                #   div(
-                #     class = "image-button-wrap",
-                #     actionLink(
-                #       ns("mixfishBtn"),
-                #       label = NULL, class = "image-button-link",
-                #       style = "background-image: url('www/icons/mixfish.svg');",
-                #       title = "MixFish", `aria-label` = "MixFish"
-                #     ),
-                #     div(class = "fx-tooltip", HTML("<strong>MixFish</strong><br><br>Mixed fisheries &amp; considerations"))
-                #   )
-                # )
+                column(
+                  4,
+                  align = "center",
+                  div(
+                    class = "image-button-wrap",
+                    actionLink(
+                      ns("mixfishBtn"),
+                      label = NULL, class = "image-button-link",
+                      style = "background-image: url('www/icons/mixfish.svg');",
+                      title = "MixFish", `aria-label` = "MixFish"
+                    ),
+                    div(class = "fx-tooltip", HTML("<strong>MixFish</strong><br><br>Mixed fisheries &amp; considerations"))
+                  )
+                )
               )
             )
           )
