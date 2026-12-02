@@ -11,18 +11,13 @@ mixfish_about_box <- function() {
   )
 }
 
-mixfish_scenarios_box <- function(ns) {
-  tab_about_box(
-    title = "Scenario definitions",
-    div(
-      style = "
-        max-height: 30vh;
-        min-width: 0;
-        overflow: auto;
-      ",
-      tableOutput(ns("mixfish_scenarios_table"))
-    ),
-    open = FALSE
+mixfish_scenarios_button <- function(ns) {
+  tags$button(
+    id = ns("show_scenarios"),
+    type = "button",
+    class = "action-button fx-pill-btn",
+    icon("circle-info"),
+    "Scenario definitions"
   )
 }
 
@@ -88,55 +83,31 @@ mod_mixfish_ui <- function(id) {
               fill = TRUE,
               min_height = 0,
               class = "p-1",
+              # One toolbar: view, then filters, then help.
               div(
-                style = "
-                          display: flex;
-                          gap: 12px;
-                          align-items: flex-start;
-                          width: 100%;
-                          margin-bottom: 8px;
-                        ",
-
-                # Plot selector
+                class = "fx-toolbar",
                 div(
-                  style = "flex: 0 0 300px; width: 300px;",
-                  selectizeInput(
+                  class = "fx-segmented",
+                  radioButtons(
                     inputId = ns("plot_selected_forecast"),
-                    label = "Select plot:",
+                    label = "View:",
                     choices = c(
-                      "Scenarios" = "plot1",
-                      "Effort by fleet & stock" = "plot2"
+                      "Catch by scenario" = "plot1",
+                      "Effort by fleet" = "plot2"
                     ),
                     selected = "plot1",
-                    multiple = FALSE,
-                    width = "100%",
-                    options = list(
-                      placeholder = "Choose a plot"
-                    )
+                    inline = TRUE
                   )
                 ),
-
-                # Scenario definitions, aligned with the dropdown
                 div(
-                  class = "form-group shiny-input-container",
-                  style = "
-                            flex: 1 1 0;
-                            min-width: 0;
-                            width: auto;
-                            margin-bottom: 0;
-                          ",
-                  tags$label(
-                    class = "control-label",
-                    style = "visibility: hidden;",
-                    `aria-hidden` = "true",
-                    HTML("&nbsp;")
-                  ),
-                  mixfish_scenarios_box(ns)
+                  class = "fx-toolbar-filters",
+                  uiOutput(ns("filter_ui_forecast"))
+                ),
+                div(
+                  class = "fx-toolbar-help",
+                  mixfish_scenarios_button(ns)
                 )
               ),
-              # mixfish_scenarios_box(ns),
-
-              uiOutput(ns("filter_ui_forecast")),
               div(
                 id = ns("forecast_plot_scroll"),
                 style = "
@@ -509,7 +480,7 @@ mod_mixfish_server <- function(
             # }
 
             if (wanted_subtab == "forecast") {
-              updateSelectizeInput(
+              updateRadioButtons(
                 session,
                 "plot_selected_forecast",
                 selected = plot_id
@@ -729,6 +700,19 @@ mod_mixfish_server <- function(
 
 
     ################################## Forecast scenario definitions ##################################
+
+    observeEvent(input$show_scenarios, {
+      showModal(modalDialog(
+        title = "Scenario definitions",
+        size = "xl",
+        easyClose = TRUE,
+        footer = modalButton("Close"),
+        div(
+          style = "overflow-x: auto;",
+          tableOutput(ns("mixfish_scenarios_table"))
+        )
+      ))
+    })
 
     output$mixfish_scenarios_table <- renderTable(
       {

@@ -967,12 +967,12 @@ get_ecoregion_acronym <- function(ecoregion) {
 # Load the accompanying fisheriesXplorer.css through the app's existing CSS setup.
 # Replace the previous tab_about_box() definition with this function.
 # Existing module calls, including tab_about_box(title = "About this module", ...),
-# continue to work. Boxes start open by default; pass open = FALSE to start collapsed.
+# continue to work. The box starts open, as in the original helper.
 
-tab_about_box <- function(title, ..., open = TRUE) {
+tab_about_box <- function(title, ...) {
   shiny::tags$details(
     class = "fx-about-box",
-    open = if (isTRUE(open)) "open" else NULL,
+    open = "open",
 
     shiny::tags$summary(
       class = "fx-about-summary",
