@@ -138,7 +138,7 @@ mod_navigation_page_ui <- function(id) {
                     ),
                     div(class = "fx-tooltip", HTML("<strong>Bycatch</strong><br><br>Bycatch of mammals, seabirds, and elasmobranchs"))
                   )
-                )
+                ),
                 column(
                   4,
                   align = "center",
