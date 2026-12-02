@@ -326,8 +326,8 @@ mod_navigation_page_server <- function(
     observeEvent(input$bycatchBtn, {
       updateNavbarPage(parent_session, "nav-page", selected = "bycatch")
     })
-    # observeEvent(input$mixfishBtn, {
-    #   updateNavbarPage(parent_session, "nav-page", selected = "mixfish")
-    # })
+    observeEvent(input$mixfishBtn, {
+      updateNavbarPage(parent_session, "nav-page", selected = "mixfish")
+    })
   })
 }
