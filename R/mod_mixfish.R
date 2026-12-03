@@ -50,7 +50,7 @@ mod_mixfish_ui <- function(id) {
           ),
           mixfish_about_box(),
           card(
-            height = "85vh",
+            height = "95vh",
             full_screen = TRUE,
             fill = FALSE,
             card_body(
@@ -181,7 +181,7 @@ mod_mixfish_ui <- function(id) {
           ),
           mixfish_about_box(),
           card(
-            height = "85vh",
+            height = "95vh",
             full_screen = TRUE,
             fill = FALSE,
             card_body(
@@ -247,7 +247,7 @@ mod_mixfish_ui <- function(id) {
           ),
           mixfish_about_box(),
           card(
-            height = "85vh",
+            height = "95vh",
             full_screen = TRUE,
             fill = FALSE,
             card_body(
