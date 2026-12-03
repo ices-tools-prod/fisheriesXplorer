@@ -6,7 +6,7 @@ mixfish_about_box <- function() {
       "Mixed-fisheries use fishing gear that catch multiple species at the same time, which can result in unwanted bycatch.",
       "Mixed-fisheries can become limited by stock(s) with the most restrictive catch limits (i.e. quota), referred to as 'choke species'.", br(),
       "Mixed-fisheries models are used to estimate how the quota for one stock may influence fishing opportunities for others within case study areas and explore options for minimizing overfishing and maximizing yield.", br(),
-      "Stock, métier and fleet definitions are available in the glossary."
+      "Stock, métier and gear definitions are available in the glossary."
     )
   )
 }
@@ -499,9 +499,9 @@ mod_mixfish_server <- function(
       if (is.null(tab)) tab <- "history"
 
       date_text <- switch(tab,
-        "history" = "October, 2025",
-        "fleet_activity" = "October, 2025",
-        "forecast" = "October, 2025",
+        "history" = "November 13, 2026",
+        "fleet_activity" = "November 13, 2026",
+        "forecast" = "November 13, 2026",
         ""
       )
 
@@ -599,7 +599,7 @@ mod_mixfish_server <- function(
       acr <- get_ecoregion_acronym(selected_ecoregion())
 
       switch(acr,
-        "CS" = c("Celtic Sea", "Irish Sea"),
+        "CS" = c("Celtic Sea"),
         "BI" = c("Bay of Biscay", "Iberian Waters"),
         selected_ecoregion()
       )
