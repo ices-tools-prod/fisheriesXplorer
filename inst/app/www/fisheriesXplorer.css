@@ -1265,3 +1265,158 @@ details.fx-about-box > .fx-about-content a:hover {
     outline-color: Highlight;
   }
 }
+
+/* === fisheriesXplorer: plot toolbar (view toggle, filters, help) ===
+   A light strip inside the plot card: scope lives in the cyan card header,
+   the view toggle and filters live here. Wraps on narrow screens.
+*/
+.fx-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 8px;
+  padding: 8px 14px;
+  background-color: #F4F8FB;
+  border: 1px solid #D5E2EA;
+  border-radius: 15px;
+}
+
+.fx-toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 4px 16px;
+  min-width: 0;
+}
+
+.fx-toolbar-row + .fx-toolbar-row {
+  padding-top: 6px;
+  border-top: 1px solid #E3ECF2;
+}
+
+.fx-toolbar-filters {
+  flex: 1 1 auto;
+}
+
+/* Filter label inline with its dropdown. */
+.fx-filter-inline {
+  width: 320px;
+  min-width: 0;
+}
+
+.fx-filter-inline.fx-filter-md {
+  width: 280px;
+}
+
+/* Country codes are short, so this filter can be narrower. */
+.fx-filter-inline.fx-filter-country {
+  width: 200px;
+}
+
+.fx-filter-inline .form-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 0 !important;
+}
+
+.fx-filter-inline label.control-label {
+  flex: 0 0 auto;
+  margin: 6px 0 0 0;
+  white-space: nowrap;
+}
+
+.fx-filter-inline .form-group > div,
+.fx-filter-inline .selectize-control {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.fx-toolbar-help {
+  margin-left: auto;
+  margin-bottom: 4px;
+}
+
+/* Segmented control built from an inline radioButtons() group. */
+.fx-segmented .shiny-options-group {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid #002B5F;
+  border-radius: 999px;
+  background-color: #FFFFFF;
+}
+
+.fx-segmented label.radio-inline,
+.fx-segmented .radio {
+  position: relative;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.fx-segmented input[type=radio] {
+  position: absolute;
+  width: 0;
+  height: 0;
+  margin: 0 !important;
+  border: 0 !important;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fx-segmented label > span {
+  display: block;
+  padding: 6px 16px;
+  color: #002B5F;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.fx-segmented label:hover > span {
+  background-color: #D2E3ED;
+}
+
+.fx-segmented input[type=radio]:checked + span {
+  color: #FFFFFF;
+  background-color: #002B5F;
+}
+
+.fx-segmented input[type=radio]:focus-visible + span {
+  outline: 3px solid #005B99;
+  outline-offset: -3px;
+}
+
+/* Outlined pill button, same family as the About box toggle. */
+.fx-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  color: #002B5F;
+  background-color: #FFFFFF;
+  border: 1px solid #002B5F;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.fx-pill-btn:hover,
+.fx-pill-btn:focus-visible {
+  color: #FFFFFF;
+  background-color: #005B99;
+  border-color: #005B99;
+}
+
+.fx-pill-btn:focus-visible {
+  outline: 3px solid #005B99;
+  outline-offset: 2px;
+}

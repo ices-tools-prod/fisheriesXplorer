@@ -1204,7 +1204,7 @@ plot_catchScenStk_plotly <- function(
 
   # Fixed gaps: 36 pixels between rows; 4% of drawing width between columns.
   # row_height now reserves drawing space for each panel, excluding margins.
-  top_margin <- 160
+  top_margin <- 190
   bottom_margin <- 170
   vertical_gap <- 36
   horizontal_gap <- 0.04
@@ -2332,7 +2332,7 @@ plot_effortFltStk_plotly <- function(
   legend_rows <- max(1L, ceiling(n_legend_items / 6L))
 
   # Start the legend below the main title.
-  legend_top_px <- 60
+  legend_top_px <- 80
 
   # Reserve space for the title, legend rows and fleet headings.
   top_margin <- max(
@@ -2402,7 +2402,7 @@ plot_effortFltStk_plotly <- function(
       y = 1,
       yref = "container",
       yanchor = "top",
-      pad = list(t = 15),
+      pad = list(t = 30),
       font = list(size = 20)
     ),
     margin = list(
@@ -2417,7 +2417,7 @@ plot_effortFltStk_plotly <- function(
       x = 0.5,
       xanchor = "center",
 
-      # Position the top of the legend 60 pixels below the figure's top.
+      # Position the top of the legend 80 pixels below the figure's top.
       y = 1 - legend_top_px / fig_height,
       yref = "container",
       yanchor = "top",
