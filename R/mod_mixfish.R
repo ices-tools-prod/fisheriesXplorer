@@ -499,9 +499,9 @@ mod_mixfish_server <- function(
       if (is.null(tab)) tab <- "history"
 
       date_text <- switch(tab,
-        "history" = "October, 2025",
-        "fleet_activity" = "October, 2025",
-        "forecast" = "October, 2025",
+        "history" = "November 13, 2026",
+        "fleet_activity" = "November 13, 2026",
+        "forecast" = "November 13, 2026",
         ""
       )
 
@@ -599,7 +599,7 @@ mod_mixfish_server <- function(
       acr <- get_ecoregion_acronym(selected_ecoregion())
 
       switch(acr,
-        "CS" = c("Celtic Sea", "Irish Sea"),
+        "CS" = c("Celtic Sea"),
         "BI" = c("Bay of Biscay", "Iberian Waters"),
         selected_ecoregion()
       )
