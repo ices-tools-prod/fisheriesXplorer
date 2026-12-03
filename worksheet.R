@@ -1794,3 +1794,32 @@ library(httr)
      # Print response status and content
     print(status_code(response))
     print(content(response, as = "text", encoding = "UTF-8"))
+
+
+
+
+#### icesUtild bug fix
+# Read the existing package record
+lock <- renv::lockfile_read("renv.lock")
+ices_record <- lock$Packages$icesUtils
+
+stopifnot(
+  !is.null(ices_record),
+  identical(ices_record$Version, "0.1.3")
+)
+
+# Correct the repository mapping
+ices_record$Source <- "Repository"
+ices_record$Repository <- "ICES"
+
+# Save the corrected record
+renv::record(
+  list(icesUtils = ices_record),
+  lockfile = "renv.lock"
+)
+deps <- rsconnect::appDependencies(".")
+
+deps[
+  deps$Package == "icesUtils",
+  c("Package", "Version", "Source", "Repository")
+]
