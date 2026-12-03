@@ -182,7 +182,7 @@ app_server <- function(input, output, session) {
         # }
 
         if (identical(d$subtab, "forecast")) {
-          updateSelectizeInput(
+          updateRadioButtons(
             session,
             "mixfish_1-plot_selected_forecast",
             selected = plot_id
