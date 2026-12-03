@@ -1272,9 +1272,8 @@ details.fx-about-box > .fx-about-content a:hover {
 */
 .fx-toolbar {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 4px 16px;
+  flex-direction: column;
+  gap: 4px;
   width: 100%;
   box-sizing: border-box;
   margin-bottom: 8px;
@@ -1284,7 +1283,53 @@ details.fx-about-box > .fx-about-content a:hover {
   border-radius: 15px;
 }
 
+.fx-toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 4px 16px;
+  min-width: 0;
+}
+
+.fx-toolbar-row + .fx-toolbar-row {
+  padding-top: 6px;
+  border-top: 1px solid #E3ECF2;
+}
+
 .fx-toolbar-filters {
+  flex: 1 1 auto;
+}
+
+/* Filter label inline with its dropdown. */
+.fx-filter-inline {
+  width: 320px;
+  min-width: 0;
+}
+
+.fx-filter-inline.fx-filter-md {
+  width: 280px;
+}
+
+/* Country codes are short, so this filter can be narrower. */
+.fx-filter-inline.fx-filter-country {
+  width: 200px;
+}
+
+.fx-filter-inline .form-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 0 !important;
+}
+
+.fx-filter-inline label.control-label {
+  flex: 0 0 auto;
+  margin: 6px 0 0 0;
+  white-space: nowrap;
+}
+
+.fx-filter-inline .form-group > div,
+.fx-filter-inline .selectize-control {
   flex: 1 1 auto;
   min-width: 0;
 }
