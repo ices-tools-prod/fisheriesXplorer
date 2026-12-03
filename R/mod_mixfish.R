@@ -6,7 +6,7 @@ mixfish_about_box <- function() {
       "Mixed-fisheries use fishing gear that catch multiple species at the same time, which can result in unwanted bycatch.",
       "Mixed-fisheries can become limited by stock(s) with the most restrictive catch limits (i.e. quota), referred to as 'choke species'.", br(),
       "Mixed-fisheries models are used to estimate how the quota for one stock may influence fishing opportunities for others within case study areas and explore options for minimizing overfishing and maximizing yield.", br(),
-      "Stock, métier and fleet definitions are available in the glossary."
+      "Stock, métier and gear definitions are available in the glossary."
     )
   )
 }
