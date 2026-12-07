@@ -1,6 +1,17 @@
-
-
-
+#' Interactive catch scenarios by stock (ggplot-based)
+#'
+#' Draws one facet per stock with a bar for the catch of each scenario and
+#' coloured bands showing the advice range (green up to the advice, yellow up
+#' to the upper bound, red above), then converts it with `plotly::ggplotly()`.
+#'
+#' @param data data.frame with columns `stock`, `scenario` and `catch`.
+#' @param adv data.frame with columns `stock`, `scenario` and `advice`;
+#'   optional `upper` and `lower` default to `advice` when missing.
+#' @param xlab,ylab character. Axis labels.
+#'
+#' @return A plotly object.
+#'
+#' @noRd
 plot_catchScenStk_int <- function(data, adv, #ofwhich = FALSE,
                                   xlab = "Scenario", ylab = "Catch [t]") {
   
@@ -69,8 +80,27 @@ plot_catchScenStk_int <- function(data, adv, #ofwhich = FALSE,
 
 
 
-##new verision compact 
-# Catch scenarios by stock: one directly assembled Plotly figure.
+#' Catch scenarios by stock (directly assembled Plotly figure)
+#'
+#' Compact Plotly version of [plot_catchScenStk_int()]: one panel per stock,
+#' bars of catch per scenario and the advice range drawn behind them. Panels
+#' are packed in a grid of at most three columns.
+#'
+#' @param data data.frame with columns `stock`, `scenario` and numeric `catch`.
+#' @param adv data.frame with columns `stock` and `advice`; optional `upper`
+#'   and `lower` default to `advice` when missing.
+#' @param refTable,ofwhich Kept for compatibility with existing calls; they do
+#'   not change the plot.
+#' @param xlab,ylab character. Axis labels.
+#' @param title character or `NULL`. Plot title.
+#' @param source_note character or `NULL`. Note shown below the plot.
+#' @param min_height numeric. Minimum figure height in pixels.
+#' @param row_height numeric. Drawing height reserved for each panel row, in
+#'   pixels, excluding margins.
+#'
+#' @return A plotly object.
+#'
+#' @noRd
 plot_catchScenStk_plotly <- function(
     data, adv, refTable,
     ofwhich = FALSE,
@@ -441,8 +471,29 @@ plot_catchScenStk_plotly <- function(
 
 
 
-# Effort by fleet and stock, built directly from Plotly trace/layout lists.
-# The function keeps its existing interface and prints a temporary timing line.
+#' Effort by fleet and stock (directly assembled Plotly figure)
+#'
+#' Compares quota-based effort with status quo effort for each fleet, one
+#' panel per fleet, with stocks coloured through `refTable`. Stocks without a
+#' colour fall back to grey.
+#'
+#' @param data data.frame with columns `fleet`, `stock`, `quotaEffort`,
+#'   `sqEffort` and `Limitation`.
+#' @param refTable data.frame with columns `stock`, `order` and `col`, giving
+#'   stock order and colour; at most one row per stock.
+#' @param title character or `NULL`. Plot title.
+#' @param xlab,ylab character. Axis labels.
+#' @param linewidthDefault,linewidthLimitation numeric. Line widths for
+#'   regular and limiting stocks.
+#' @param ncol positive integer. Number of panel columns.
+#' @param rowHeight positive numeric. Height of each panel row in pixels.
+#' @param source_note character or `NULL`. Note shown below the plot.
+#' @param highlight logical. Whether to highlight limiting stocks.
+#' @param limitationMarkerSize numeric. Marker size for limiting stocks.
+#'
+#' @return A plotly object.
+#'
+#' @noRd
 plot_effortFltStk_plotly <- function(
     data,
     refTable,
@@ -870,7 +921,33 @@ plot_effortFltStk_plotly <- function(
 
 
 
-# Catch composition: one directly assembled Plotly figure.
+#' Catch composition by stock (directly assembled Plotly figure)
+#'
+#' Stacked bars showing the contribution of each stock to the selected
+#' variable, grouped by the `selectors` columns and optionally split into
+#' facets by `divider`. `area` (from the part of `metier` after the `.`) and
+#' `country` (the part of `fleet` before the first `_`) are derived and can be
+#' used in `filters`, `selectors` and `divider`.
+#'
+#' @param data data.frame with columns `metier`, `fleet`, `stock` and `yvar`.
+#' @param refTable data.frame with columns `stock`, `col` and `order`.
+#' @param filters named list of values to keep, one element per column.
+#' @param selectors character vector of columns pasted together to form the
+#'   x-axis categories.
+#' @param divider `NULL` or one column name used to facet the plot.
+#' @param yvar character. Name of the numeric column to sum.
+#' @param label_wrap integer. Width at which x-axis labels are wrapped.
+#' @param facet_ncol positive integer. Number of facet columns.
+#' @param min_height numeric. Minimum figure height in pixels.
+#' @param row_height numeric. Height per category row in pixels.
+#' @param source_note character or `NULL`. Note shown below the plot.
+#' @param x_label_angle numeric. Rotation of the x-axis labels in degrees.
+#' @param relative logical. Show proportions instead of absolute values.
+#'
+#' @return A plotly object. Stops with an error if no data remain after
+#'   filtering or no positive values are left to plot.
+#'
+#' @noRd
 plot_catchComp_plotly_v3 <- function(
     data,
     refTable,
@@ -1290,79 +1367,6 @@ plot_catchComp_plotly_v3 <- function(
   # ))
   fig
 }
-
-
-
-
-
-
-
-# #' Average landings over the last years available in the data
-# #'
-# #' Keeps the last `n_years` distinct values of `year_var`, sums `value_var`
-# #' within each year for every combination of `group_vars`, and then averages
-# #' those yearly totals across the selected years. A combination with no
-# #' records in one of the selected years counts as 0 for that year.
-# #'
-# #' @param data data.frame containing `group_vars`, `year_var` and `value_var`.
-# #' @param group_vars character vector of grouping variables to keep.
-# #' @param year_var character. Name of the year column.
-# #' @param value_var character. Name of the value column.
-# #' @param n_years integer. Number of most recent years to average over.
-# #'
-# #' @return data.frame with `group_vars`, the averaged `value_var`, and an
-# #'   attribute `"years"` listing the years that were used.
-# #'
-# #' @noRd
-# average_last_years <- function(
-#     data,
-#     group_vars,
-#     year_var = "year",
-#     value_var = "value",
-#     n_years = 3) {
-
-#   missing_vars <- setdiff(c(group_vars, year_var, value_var), names(data))
-
-#   if (length(missing_vars) > 0) {
-#     stop(
-#       paste(
-#         "Missing required variables in data:",
-#         paste(missing_vars, collapse = ", ")
-#       )
-#     )
-#   }
-
-#   yrs <- unique(data[[year_var]])
-#   yrs <- yrs[!is.na(yrs)]
-
-#   # Sort numerically when the years can be read as numbers
-#   yrs_num <- suppressWarnings(as.numeric(as.character(yrs)))
-#   yrs <- if (!anyNA(yrs_num)) yrs[order(yrs_num)] else sort(yrs)
-
-#   yrs <- utils::tail(yrs, n_years)
-
-#   dat <- data[data[[year_var]] %in% yrs, , drop = FALSE]
-#   dat[[value_var]] <- as.numeric(dat[[value_var]])
-
-#   out <- dat %>%
-#     dplyr::group_by(dplyr::across(dplyr::all_of(c(group_vars, year_var)))) %>%
-#     dplyr::summarise(
-#       .total = sum(.data[[value_var]], na.rm = TRUE),
-#       .groups = "drop"
-#     ) %>%
-#     dplyr::group_by(dplyr::across(dplyr::all_of(group_vars))) %>%
-#     dplyr::summarise(
-#       .avg = sum(.total, na.rm = TRUE) / length(yrs),
-#       .groups = "drop"
-#     )
-
-#   names(out)[names(out) == ".avg"] <- value_var
-
-#   attr(out, "years") <- yrs
-
-#   out
-# }
-
 
 
 
