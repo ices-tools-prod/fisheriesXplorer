@@ -111,20 +111,20 @@ mod_navigation_page_ui <- function(id) {
                 )
               ),
               fluidRow(
-                column(
-                  4,
-                  align = "center",
-                  div(
-                    class = "image-button-wrap",
-                    actionLink(
-                      ns("vmsBtn"),
-                      label = NULL, class = "image-button-link",
-                      style = "background-image: url('www/icons/vms.svg');",
-                      title = "VMS", `aria-label` = "VMS"
-                    ),
-                    div(class = "fx-tooltip", HTML("<strong>VMS</strong><br><br>Fishing Effort &amp; Swept Area Ratio (SAR)"))
-                  )
-                ),
+                # column(
+                #   4,
+                #   align = "center",
+                #   div(
+                #     class = "image-button-wrap",
+                #     actionLink(
+                #       ns("vmsBtn"),
+                #       label = NULL, class = "image-button-link",
+                #       style = "background-image: url('www/icons/vms.svg');",
+                #       title = "VMS", `aria-label` = "VMS"
+                #     ),
+                #     div(class = "fx-tooltip", HTML("<strong>VMS</strong><br><br>Fishing Effort &amp; Swept Area Ratio (SAR)"))
+                #   )
+                # ),
                 column(
                   4,
                   align = "center",
@@ -320,9 +320,9 @@ mod_navigation_page_server <- function(
     observeEvent(input$stockStatusBtn, {
       updateNavbarPage(parent_session, "nav-page", selected = "stock_status")
     })
-    observeEvent(input$vmsBtn, {
-      updateNavbarPage(parent_session, "nav-page", selected = "vms")
-    })
+    # observeEvent(input$vmsBtn, {
+    #   updateNavbarPage(parent_session, "nav-page", selected = "vms")
+    # })
     observeEvent(input$bycatchBtn, {
       updateNavbarPage(parent_session, "nav-page", selected = "bycatch")
     })
