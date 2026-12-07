@@ -796,21 +796,6 @@ mod_mixfish_server <- function(
       )
     })
 
-    ################################## Catch-composition data ##################################
-
-    # dataComp <- reactive({
-    #   data(stfMtStkSum, package = "mixfishtools")
-
-    #   stfMtStkSum <- stfMtStkSum %>%
-    #     dplyr::mutate(
-    #       country = sub("_.*$", "", fleet),
-    #       area = sub("^.*\\.", "", metier),
-    #       area = ifelse(grepl("\\.", metier), area, NA_character_)
-    #     )
-
-    #   list(stfMtStkSum = stfMtStkSum)
-    # })
-
     ################################## Filter helpers ##################################
 
     filter_source_data_impl <- function(name) {
@@ -1137,37 +1122,6 @@ mod_mixfish_server <- function(
       filters
     })
 
-    ################################## Keep divider different from selectors ##################################
-
-    # Not needed anymore: the X axis is fixed to Year and Year is already
-    # excluded from the divider choices.
-    # observeEvent(input$plot5_selectors, {
-    #   req(plot_name_history() == "plot5")
-    #
-    #   selectors <- input$plot5_selectors
-    #   if (is.null(selectors)) selectors <- character(0)
-    #
-    #   divider_choices <- available_comp_vars[
-    #     !available_comp_vars %in% selectors
-    #   ]
-    #
-    #   current_divider <- isolate(input$plot5_divider)
-    #
-    #   if (is.null(current_divider) ||
-    #       current_divider %in% selectors ||
-    #       !current_divider %in% divider_choices) {
-    #     current_divider <- ""
-    #   }
-    #
-    #   updateSelectizeInput(
-    #     session,
-    #     "plot5_divider",
-    #     choices = c("None" = "", divider_choices),
-    #     selected = current_divider
-    #   )
-    # }, ignoreInit = TRUE)
-
-
     ################################## Plot 6 alluvial data ##################################
 
     # Number of most recent years averaged in the alluvial plot
@@ -1398,54 +1352,6 @@ mod_mixfish_server <- function(
       },
       ignoreInit = FALSE
     )
-
-    ################################## Filter observers: History ##################################
-
-    # observeEvent(
-    #   {
-    #     list(
-    #       input$plot3_stock_filter,
-    #       input$plot3_metier_filter
-    #     )
-    #   },
-    #   {
-    #     req(plot_name_history() == "plot3")
-    #     req(region_ready())
-    #
-    #     has_selection <- filter_has_selection(
-    #       input$plot3_stock_filter,
-    #       input$plot3_metier_filter
-    #     )
-    #
-    #     if (!has_selection &&
-    #         !isTRUE(filter_touched_history$plot3)) {
-    #       return()
-    #     }
-    #
-    #     if (has_selection) {
-    #       filter_touched_history$plot3 <- TRUE
-    #     }
-    #
-    #     df <- filter_source_data_history()
-    #
-    #     df <- df %>%
-    #       apply_optional_filter(
-    #         "stock",
-    #         input$plot3_stock_filter
-    #       ) %>%
-    #       apply_optional_filter(
-    #         "metier",
-    #         input$plot3_metier_filter
-    #       )
-    #
-    #     current_plot_data_history(df)
-    #   },
-    #   ignoreInit = TRUE
-    # )
-
-    # No plot5 observer here.
-    # plot5 filters are passed directly to plot_catchComp_plotly()
-    # through plot5_filters(), plot5_selectors(), and plot5_divider().
 
     ################################## Filter observers: Forecast ##################################
 
