@@ -1,53 +1,3 @@
-# mixfish_about_box <- function() {
-#   div(
-#     # Same wrapper + label as a Shiny input, so the box starts where the dropdown starts
-#     class = "form-group shiny-input-container",
-#     style = "flex: 1 1 auto; min-width: 0; width: auto;",
-
-#     tags$label(
-#       class = "control-label",
-#       style = "visibility: hidden;",
-#       `aria-hidden` = "true",
-#       HTML("&nbsp;")
-#     ),
-
-#     tags$details(
-#       style = "
-#         width: 100%;
-#         padding: 0;
-#         background-color: #eef4f8;
-#         border: 1px solid #d5e2ea;
-#         border-radius: 6px;
-#         overflow: hidden;
-#       ",
-#       # 6 + 20 + 6 + 2px border = 34px, same height as the dropdown
-#       tags$summary(
-#         style = "
-#           margin: 0;
-#           padding: 6px 12px;
-#           line-height: 20px;
-#           font-weight: 600;
-#           cursor: pointer;
-#           background-color: #dceaf2;
-#           list-style-position: inside;
-#         ",
-#         "About this module"
-#       ),
-#       div(
-#         style = "padding: 12px 16px; background-color: #eef4f8;",
-#         p(
-#           style = "margin: 0;",
-#           "Mixed fisheries use fishing gear that catch multiple species at the same time, which can result in unwanted bycatch.",br(),
-#           "Mixed fisheries can become limited by stock(s) with the most restrictive catch limits (i.e. quota), referred to as 'choke species'.",br(),
-#           "Mixed fisheries models are used to estimate how the quota for one stock may influence fishing opportunities for others within case study areas and explore options for minimizing overfishing and maximizing yield.",br(),
-#           "Stock, métier and fleet definitions are available in the glossary. "
-#         )
-#       )
-#     )
-#   )
-# }
-
-
 mixfish_about_box <- function() {
   tab_about_box(
     title = "About this module",
@@ -56,42 +6,18 @@ mixfish_about_box <- function() {
       "Mixed-fisheries use fishing gear that catch multiple species at the same time, which can result in unwanted bycatch.",
       "Mixed-fisheries can become limited by stock(s) with the most restrictive catch limits (i.e. quota), referred to as 'choke species'.", br(),
       "Mixed-fisheries models are used to estimate how the quota for one stock may influence fishing opportunities for others within case study areas and explore options for minimizing overfishing and maximizing yield.", br(),
-      "Stock, métier and fleet definitions are available in the glossary."
+      "Stock, métier and gear definitions are available in the glossary."
     )
   )
 }
 
-mixfish_scenarios_box <- function(ns) {
-  tags$details(
-    style = "
-      width: 100%;
-      margin-bottom: 8px;
-      padding: 0;
-      background-color: #eef4f8;
-      border: 1px solid #d5e2ea;
-      border-radius: 6px;
-      overflow: hidden;
-    ",
-    tags$summary(
-      style = "
-        margin: 0;
-        padding: 6px 12px;
-        line-height: 20px;
-        font-weight: 600;
-        cursor: pointer;
-        background-color: #dceaf2;
-        list-style-position: inside;
-      ",
-      "Scenario definitions"
-    ),
-    div(
-      style = "
-        padding: 12px 16px;
-        background-color: #eef4f8;
-        overflow-x: auto;
-      ",
-      tableOutput(ns("mixfish_scenarios_table"))
-    )
+mixfish_scenarios_button <- function(ns) {
+  tags$button(
+    id = ns("show_scenarios"),
+    type = "button",
+    class = "action-button fx-pill-btn",
+    icon("circle-info"),
+    "Scenario definitions"
   )
 }
 
@@ -124,92 +50,70 @@ mod_mixfish_ui <- function(id) {
           ),
           mixfish_about_box(),
           card(
-            height = "85vh",
+            height = "95vh",
             full_screen = TRUE,
             fill = FALSE,
-            card_header(
-              div(
-                style = "
-                  display: flex;
-                  justify-content: space-between;
-                  align-items: center;
-                  gap: 12px;
-                  width: 100%;
-                  flex-wrap: wrap;
-                ",
-                radioButtons(
-                  ns("subRegion_forecast"),
-                  "Select case study area:",
-                  choices = character(0),
-                  selected = character(0),
-                  inline = TRUE
-                ),
-                download_icon_label(
-                  text = "Download data",
-                  outputId = ns("download_mixfish_data_forecast"),
-                  hover_text = "Selected plot data (.csv)",
-                  size = "large"
-                )
-              )
-            ),
             card_body(
               fillable = TRUE,
               fill = TRUE,
+              min_height = 0,
               class = "p-1",
+              # One toolbar, three rows: scope + download, view + help, filters.
               div(
-                style = "
-                          display: flex;
-                          gap: 12px;
-                          align-items: flex-start;
-                          width: 100%;
-                          margin-bottom: 8px;
-                        ",
-
-                # Plot selector
+                class = "fx-toolbar",
                 div(
-                  style = "flex: 0 0 300px; width: 300px;",
-                  selectizeInput(
-                    inputId = ns("plot_selected_forecast"),
-                    label = "Select plot:",
-                    choices = c(
-                      "Scenarios" = "plot1",
-                      "Effort by fleet & stock" = "plot2"
-                    ),
-                    selected = "plot1",
-                    multiple = FALSE,
-                    width = "100%",
-                    options = list(
-                      placeholder = "Choose a plot"
+                  class = "fx-toolbar-row",
+                  div(
+                    class = "fx-segmented",
+                    radioButtons(
+                      ns("subRegion_forecast"),
+                      "Select case study area:",
+                      choices = character(0),
+                      selected = character(0),
+                      inline = TRUE
+                    )
+                  ),
+                  div(
+                    class = "fx-toolbar-help",
+                    download_icon_label(
+                      text = "Download data",
+                      outputId = ns("download_mixfish_data_forecast"),
+                      hover_text = "Selected plot data (.csv)",
+                      size = "large"
                     )
                   )
                 ),
-
-                # Scenario definitions, aligned with the dropdown
                 div(
-                  class = "form-group shiny-input-container",
-                  style = "
-                            flex: 1 1 0;
-                            min-width: 0;
-                            width: auto;
-                            margin-bottom: 0;
-                          ",
-                  tags$label(
-                    class = "control-label",
-                    style = "visibility: hidden;",
-                    `aria-hidden` = "true",
-                    HTML("&nbsp;")
+                  class = "fx-toolbar-row",
+                  div(
+                    class = "fx-segmented",
+                    radioButtons(
+                      inputId = ns("plot_selected_forecast"),
+                      label = "View:",
+                      choices = c(
+                        "Potential catches by scenario" = "plot1",
+                        "Effort by fleet" = "plot2"
+                      ),
+                      selected = "plot1",
+                      inline = TRUE
+                    )
                   ),
-                  mixfish_scenarios_box(ns)
+                  div(
+                    class = "fx-toolbar-help",
+                    mixfish_scenarios_button(ns)
+                  )
+                ),
+                div(
+                  class = "fx-toolbar-row fx-toolbar-filters",
+                  uiOutput(ns("filter_ui_forecast"))
                 )
               ),
-              # mixfish_scenarios_box(ns),
-
-              uiOutput(ns("filter_ui_forecast")),
               div(
                 id = ns("forecast_plot_scroll"),
                 style = "
                   flex: 1 1 0;
                   min-height: 0;
+                  min-width: 0;
                   width: 100%;
                   overflow-y: auto;
                   overflow-x: hidden;
@@ -277,49 +181,42 @@ mod_mixfish_ui <- function(id) {
           ),
           mixfish_about_box(),
           card(
-            height = "85vh",
+            height = "95vh",
             full_screen = TRUE,
             fill = FALSE,
-            card_header(
-              div(
-                style = "
-                  display: flex;
-                  justify-content: space-between;
-                  align-items: center;
-                  gap: 12px;
-                  width: 100%;
-                  flex-wrap: wrap;
-                ",
-                radioButtons(
-                  ns("subRegion_fleet"),
-                  "Select case study area:",
-                  choices = character(0),
-                  selected = character(0),
-                  inline = TRUE
-                ),
-                download_icon_label(
-                  text = "Download data",
-                  outputId = ns("download_mixfish_data_fleet"),
-                  hover_text = "Selected plot data (.csv)",
-                  size = "large"
-                )
-              )
-            ),
             card_body(
               fillable = TRUE,
               fill = TRUE,
               class = "p-1",
               div(
-                style = "
-                  display: flex;
-                  gap: 12px;
-                  align-items: flex-start;
-                  width: 100%;
-                  margin-bottom: 8px;
-                "
-                # mixfish_about_box()
+                class = "fx-toolbar",
+                div(
+                  class = "fx-toolbar-row",
+                  div(
+                    class = "fx-segmented",
+                    radioButtons(
+                      ns("subRegion_fleet"),
+                      "Select case study area:",
+                      choices = character(0),
+                      selected = character(0),
+                      inline = TRUE
+                    )
+                  ),
+                  div(
+                    class = "fx-toolbar-help",
+                    download_icon_label(
+                      text = "Download data",
+                      outputId = ns("download_mixfish_data_fleet"),
+                      hover_text = "Selected plot data (.csv)",
+                      size = "large"
+                    )
+                  )
+                ),
+                div(
+                  class = "fx-toolbar-row fx-toolbar-filters",
+                  uiOutput(ns("filter_ui_fleet"))
+                )
               ),
-              uiOutput(ns("filter_ui_fleet")),
               uiOutput(ns("alluvial_plot_note")),
               withSpinner(
                 plotlyOutput(ns("plot_fleet"), height = "75vh"),
@@ -350,68 +247,58 @@ mod_mixfish_ui <- function(id) {
           ),
           mixfish_about_box(),
           card(
-            height = "85vh",
+            height = "95vh",
             full_screen = TRUE,
             fill = FALSE,
-            card_header(
-              div(
-                style = "
-                  display: flex;
-                  justify-content: space-between;
-                  align-items: center;
-                  gap: 12px;
-                  width: 100%;
-                  flex-wrap: wrap;
-                ",
-                radioButtons(
-                  ns("subRegion_history"),
-                  "Select case study area:",
-                  choices = character(0),
-                  selected = character(0),
-                  inline = TRUE
-                ),
-                download_icon_label(
-                  text = "Download data",
-                  outputId = ns("download_mixfish_data_history"),
-                  hover_text = "Selected plot data (.csv)",
-                  size = "large"
-                )
-              )
-            ),
             card_body(
               fillable = TRUE,
               fill = TRUE,
               class = "p-1",
               div(
-                style = "
-                  display: flex;
-                  gap: 12px;
-                  align-items: flex-start;
-                  width: 100%;
-                  margin-bottom: 8px;
-                "
-                # mixfish_about_box()
-
-                # Plot selector: removed, History now only shows plot5
-                # ,
-                # div(
-                #   style = "flex: 0 0 300px; width: 300px;",
-                #
-                #   selectizeInput(
-                #     inputId = ns("plot_selected_history"),
-                #     label = "Select plot:",
-                #     choices = c(
-                #       "Landings by métier & stock" = "plot3",
-                #       "Landings by stock" = "plot4",
-                #       "Landings composition by fleet" = "plot5"
-                #     ),
-                #     selected = "plot3",
-                #     multiple = FALSE,
-                #     width = "100%"
-                #   )
-                # )
+                class = "fx-toolbar",
+                div(
+                  class = "fx-toolbar-row",
+                  div(
+                    class = "fx-segmented",
+                    radioButtons(
+                      ns("subRegion_history"),
+                      "Select case study area:",
+                      choices = character(0),
+                      selected = character(0),
+                      inline = TRUE
+                    )
+                  ),
+                  div(
+                    class = "fx-toolbar-help",
+                    download_icon_label(
+                      text = "Download data",
+                      outputId = ns("download_mixfish_data_history"),
+                      hover_text = "Selected plot data (.csv)",
+                      size = "large"
+                    )
+                  )
+                ),
+                div(
+                  class = "fx-toolbar-row",
+                  div(
+                    class = "fx-segmented",
+                    radioButtons(
+                      inputId = ns("plot5_relative"),
+                      label = "Show landings as:",
+                      choices = c(
+                        "Percentage" = "relative",
+                        "Absolute" = "absolute"
+                      ),
+                      selected = "relative",
+                      inline = TRUE
+                    )
+                  )
+                ),
+                div(
+                  class = "fx-toolbar-row fx-toolbar-filters",
+                  uiOutput(ns("filter_ui_history"))
+                )
               ),
-              uiOutput(ns("filter_ui_history")),
               div(
                 id = ns("history_plot_scroll"),
                 style = "
@@ -576,7 +463,7 @@ mod_mixfish_server <- function(
             # }
 
             if (wanted_subtab == "forecast") {
-              updateSelectizeInput(
+              updateRadioButtons(
                 session,
                 "plot_selected_forecast",
                 selected = plot_id
@@ -612,9 +499,9 @@ mod_mixfish_server <- function(
       if (is.null(tab)) tab <- "history"
 
       date_text <- switch(tab,
-        "history" = "October, 2025",
-        "fleet_activity" = "October, 2025",
-        "forecast" = "October, 2025",
+        "history" = "November 13, 2026",
+        "fleet_activity" = "November 13, 2026",
+        "forecast" = "November 13, 2026",
         ""
       )
 
@@ -712,7 +599,7 @@ mod_mixfish_server <- function(
       acr <- get_ecoregion_acronym(selected_ecoregion())
 
       switch(acr,
-        "CS" = c("Celtic Sea", "Irish Sea"),
+        "CS" = c("Celtic Sea"),
         "BI" = c("Bay of Biscay", "Iberian Waters"),
         selected_ecoregion()
       )
@@ -796,6 +683,19 @@ mod_mixfish_server <- function(
 
 
     ################################## Forecast scenario definitions ##################################
+
+    observeEvent(input$show_scenarios, {
+      showModal(modalDialog(
+        title = "Scenario definitions",
+        size = "xl",
+        easyClose = TRUE,
+        footer = modalButton("Close"),
+        div(
+          style = "overflow-x: auto;",
+          tableOutput(ns("mixfish_scenarios_table"))
+        )
+      ))
+    })
 
     output$mixfish_scenarios_table <- renderTable(
       {
@@ -895,21 +795,6 @@ mod_mixfish_server <- function(
             dplyr::filter(ecoregion == eco_acronym)
       )
     })
-
-    ################################## Catch-composition data ##################################
-
-    # dataComp <- reactive({
-    #   data(stfMtStkSum, package = "mixfishtools")
-
-    #   stfMtStkSum <- stfMtStkSum %>%
-    #     dplyr::mutate(
-    #       country = sub("_.*$", "", fleet),
-    #       area = sub("^.*\\.", "", metier),
-    #       area = ifelse(grepl("\\.", metier), area, NA_character_)
-    #     )
-
-    #   list(stfMtStkSum = stfMtStkSum)
-    # })
 
     ################################## Filter helpers ##################################
 
@@ -1060,7 +945,7 @@ mod_mixfish_server <- function(
           #   )
           # ),
           div(
-            style = "flex: 1 1 150px; min-width: 150px; max-width: 260px;",
+            class = "fx-filter-inline fx-filter-md",
             selectizeInput(
               ns("plot5_divider"),
               "Divide plot by:",
@@ -1077,10 +962,10 @@ mod_mixfish_server <- function(
             )
           ),
           div(
-            style = "flex: 1 1 150px; min-width: 150px; max-width: 260px;",
+            class = "fx-filter-inline fx-filter-md",
             selectizeInput(
               ns("plot5_year_filter"),
-              "Filter year:",
+              "Year:",
               choices = safe_choices(df, "year"),
               selected = NULL,
               multiple = TRUE,
@@ -1092,10 +977,10 @@ mod_mixfish_server <- function(
             )
           ),
           div(
-            style = "flex: 1 1 150px; min-width: 150px; max-width: 260px;",
+            class = "fx-filter-inline fx-filter-country",
             selectizeInput(
               ns("plot5_country_filter"),
-              "Filter country:",
+              "Country:",
               choices = safe_choices(df, "country"),
               selected = NULL,
               multiple = TRUE,
@@ -1104,15 +989,6 @@ mod_mixfish_server <- function(
                 plugins = list("remove_button"),
                 placeholder = "All countries"
               )
-            )
-          ),
-          div(
-            style = "flex: 0 0 100px; min-width: 100px; max-width: 150px;",
-            checkboxInput(
-              inputId = ns("plot5_relative"),
-              label = "Relative (%)",
-              value = TRUE,
-              width = "100%"
             )
           )
         )
@@ -1148,7 +1024,7 @@ mod_mixfish_server <- function(
         #   )
         # ),
         div(
-          style = "width: 260px;",
+          class = "fx-filter-inline",
           selectizeInput(
             ns("plot6_stock_filter"),
             "Stock:",
@@ -1163,7 +1039,7 @@ mod_mixfish_server <- function(
           )
         ),
         div(
-          style = "width: 260px;",
+          class = "fx-filter-inline fx-filter-country",
           selectizeInput(
             ns("plot6_country_filter"),
             "Country:",
@@ -1246,37 +1122,6 @@ mod_mixfish_server <- function(
       filters
     })
 
-    ################################## Keep divider different from selectors ##################################
-
-    # Not needed anymore: the X axis is fixed to Year and Year is already
-    # excluded from the divider choices.
-    # observeEvent(input$plot5_selectors, {
-    #   req(plot_name_history() == "plot5")
-    #
-    #   selectors <- input$plot5_selectors
-    #   if (is.null(selectors)) selectors <- character(0)
-    #
-    #   divider_choices <- available_comp_vars[
-    #     !available_comp_vars %in% selectors
-    #   ]
-    #
-    #   current_divider <- isolate(input$plot5_divider)
-    #
-    #   if (is.null(current_divider) ||
-    #       current_divider %in% selectors ||
-    #       !current_divider %in% divider_choices) {
-    #     current_divider <- ""
-    #   }
-    #
-    #   updateSelectizeInput(
-    #     session,
-    #     "plot5_divider",
-    #     choices = c("None" = "", divider_choices),
-    #     selected = current_divider
-    #   )
-    # }, ignoreInit = TRUE)
-
-
     ################################## Plot 6 alluvial data ##################################
 
     # Number of most recent years averaged in the alluvial plot
@@ -1358,7 +1203,7 @@ mod_mixfish_server <- function(
             flex-wrap: wrap;
           ",
           div(
-            style = "width: 320px;",
+            class = "fx-filter-inline",
             filter_selectize(
               input_id = "plot1_stock_filter",
               label = "Stock:",
@@ -1377,7 +1222,7 @@ mod_mixfish_server <- function(
 
           # Country filter
           div(
-            style = "width: 320px;",
+            class = "fx-filter-inline fx-filter-country",
             filter_selectize(
               input_id = "plot2_country_filter",
               label = "Country:",
@@ -1393,7 +1238,7 @@ mod_mixfish_server <- function(
 
           # Fleet filter
           div(
-            style = "width: 320px;",
+            class = "fx-filter-inline",
             filter_selectize(
               input_id = "plot2_fleet_filter",
               label = "Fleet:",
@@ -1406,7 +1251,7 @@ mod_mixfish_server <- function(
             style = "
                       width: 240px;
                       min-width: 240px;
-                      padding-top: 25px;
+                      padding-top: 4px;
                     ",
             checkboxInput(
               inputId = ns("plot2_highlight"),
@@ -1507,54 +1352,6 @@ mod_mixfish_server <- function(
       },
       ignoreInit = FALSE
     )
-
-    ################################## Filter observers: History ##################################
-
-    # observeEvent(
-    #   {
-    #     list(
-    #       input$plot3_stock_filter,
-    #       input$plot3_metier_filter
-    #     )
-    #   },
-    #   {
-    #     req(plot_name_history() == "plot3")
-    #     req(region_ready())
-    #
-    #     has_selection <- filter_has_selection(
-    #       input$plot3_stock_filter,
-    #       input$plot3_metier_filter
-    #     )
-    #
-    #     if (!has_selection &&
-    #         !isTRUE(filter_touched_history$plot3)) {
-    #       return()
-    #     }
-    #
-    #     if (has_selection) {
-    #       filter_touched_history$plot3 <- TRUE
-    #     }
-    #
-    #     df <- filter_source_data_history()
-    #
-    #     df <- df %>%
-    #       apply_optional_filter(
-    #         "stock",
-    #         input$plot3_stock_filter
-    #       ) %>%
-    #       apply_optional_filter(
-    #         "metier",
-    #         input$plot3_metier_filter
-    #       )
-    #
-    #     current_plot_data_history(df)
-    #   },
-    #   ignoreInit = TRUE
-    # )
-
-    # No plot5 observer here.
-    # plot5 filters are passed directly to plot_catchComp_plotly()
-    # through plot5_filters(), plot5_selectors(), and plot5_divider().
 
     ################################## Filter observers: Forecast ##################################
 
@@ -1731,7 +1528,7 @@ mod_mixfish_server <- function(
         # },
         "plot5" = {
           # Wait for the controls to initialize.
-          # FALSE is a valid checkbox value; "" is the valid "None" divider.
+          # "" is the valid "None" divider; the radio always has a value.
           req(!is.null(input$plot5_relative))
           req(!is.null(input$plot5_divider))
 
@@ -1747,7 +1544,7 @@ mod_mixfish_server <- function(
             selectors = plot5_selectors(),
             divider = plot5_divider(),
             yvar = "landings",
-            relative = isTRUE(input$plot5_relative),
+            relative = identical(input$plot5_relative, "relative"),
             source_note = data_source_note()
           )
 
@@ -1769,7 +1566,7 @@ mod_mixfish_server <- function(
     output$alluvial_plot_note <- renderUI({
       tagList(
         tags$p(
-          "Note: Consider filtering to resolve better the view."
+          "Note: use the stock and country filters for a simpler view."
         )
       )
     })
@@ -1810,7 +1607,7 @@ mod_mixfish_server <- function(
             data = df,
             adv = data_reactive_all()$catchRange_filtered,
             refTable = data_reactive_all()$refTable_filtered,
-            title = paste0("Mixed-fisheries projections of potential 2027 catches for the ", selected_subRegion()),
+            title = paste0("Mixed-fisheries projections of potential<br>2027 catches (tonnes) for the ", selected_subRegion()),
             source_note = data_source_note()
           )
 
@@ -1841,7 +1638,7 @@ mod_mixfish_server <- function(
           fig <- plot_effortFltStk_plotly(
             data = df,
             refTable = data_reactive_all()$refTable_filtered,
-            title = paste0("Forecasted fishing effort by fleet in 2027 for the ", selected_subRegion()),
+            title = paste0("Forecasted fishing effort (thousands kW days)<br>by fleet in 2027 for the ", selected_subRegion()),
             ncol = effort_ncol,
             rowHeight = effort_row_height,
             highlight = isTRUE(input$plot2_highlight),
